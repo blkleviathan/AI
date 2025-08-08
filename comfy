@@ -1,0 +1,31 @@
+{
+  "name": "ComfyUI + Civitai Helper (Zero-Click)",
+  "description": "Installs ComfyUI, ComfyUI-Manager, and pre-installs Civitai Helper, then restarts ready to use.",
+  "scripts": [
+    {
+      "shell": "bash",
+      "code": [
+        "set -e",
+        "if [ ! -d ComfyUI ]; then git clone --depth=1 https://github.com/comfyanonymous/ComfyUI.git; fi",
+        "cd ComfyUI",
+        "python -m venv venv || python3 -m venv venv || true",
+        "source venv/bin/activate || source venv/Scripts/activate || true",
+        "pip install --upgrade pip",
+        "pip install -r requirements.txt || true",
+        "cd custom_nodes",
+        "if [ ! -d ComfyUI-Manager ]; then git clone --depth=1 https://github.com/Comfy-Org/ComfyUI-Manager.git; fi",
+        "if [ ! -d comfyui-civitai-helper ]; then git clone --depth=1 https://github.com/vovler/comfyui-civitaihelper.git comfyui-civitai-helper; fi",
+        "cd ..",
+        "pkill -f launch.py || true",
+        "nohup ./venv/bin/python launch.py --port 8188 >/dev/null 2>&1 &"
+      ]
+    }
+  ],
+  "launch": {
+    "cwd": "ComfyUI",
+    "command": ["./venv/bin/python", "launch.py", "--port", "8188"],
+    "windows": {
+      "command": ["venv\\Scripts\\python.exe", "launch.py", "--port", "8188"]
+    }
+  }
+}
